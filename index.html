@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lifestyles 3 - AceLingua</title>
+  <style>
+    /* ===== AceLingua Color Palette (Red, Yellow, Blue) ===== */
+    :root {
+      --al-red: #ff0000;
+      --al-pure-red: #f70000;
+      --al-school-bus-yellow: #fdc20a;
+      --al-baltic-blue: #065e93;
+      --al-white: #ffffff;
+      --al-light-grey: #f0f2f5;
+      --al-warm-grey: #e8e0d5;
+      --al-cream: #fdfaf5;
+      --al-text-dark: #1a2a3a;
+      --al-text-medium: #4a5a6a;
+      --al-shadow: rgba(6, 94, 147, 0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: var(--al-baltic-blue);
+      color: var(--al-text-dark);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .presentation-wrapper {
+      max-width: 1100px;
+      width: 100%;
+      background: var(--al-white);
+      border-radius: 24px;
+      box-shadow: 0 8px 30px var(--al-shadow);
+      padding: 30px 35px;
+      position: relative;
+    }
+
+    #slides { position: relative; min-height: 400px; }
+
+    .slide {
+      display: none;
+      animation: fadeIn 0.25s ease;
+      padding: 20px 30px;
+      background: var(--al-white);
+      border-radius: 16px;
+      color: var(--al-text-dark);
+    }
+    .slide.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Slide Number Badge ===== */
+    .slide-number {
+      display: inline-block;
+      background: var(--al-baltic-blue);
+      color: var(--al-white);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 2px 12px;
+      border-radius: 30px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== Typography (Larger) ===== */
+    .slide h1 {
+      font-size: 2.8rem;
+      color: var(--al-baltic-blue);
+      margin-bottom: 8px;
+    }
+    .slide h2 {
+      font-size: 2.2rem;
+      color: var(--al-baltic-blue);
+      border-bottom: 3px solid var(--al-school-bus-yellow);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .slide h3 {
+      font-size: 1.8rem;
+      color: var(--al-baltic-blue);
+      border-bottom: 3px solid var(--al-school-bus-yellow);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .slide h4 {
+      font-size: 1.3rem;
+      color: var(--al-baltic-blue);
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+    .slide p {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      margin-bottom: 10px;
+      color: var(--al-text-dark);
+    }
+    .slide ul, .slide ol {
+      margin-left: 20px;
+      margin-bottom: 10px;
+      line-height: 1.8;
+      color: var(--al-text-dark);
+    }
+    .slide li { font-size: 1.1rem; margin-bottom: 2px; }
+    .slide strong { color: var(--al-baltic-blue); }
+    .slide em { color: var(--al-red); font-style: italic; }
+
+    .slide table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+      background: var(--al-cream);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .slide table th {
+      background: var(--al-baltic-blue);
+      color: var(--al-white);
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 1.05rem;
+    }
+    .slide table td {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--al-warm-grey);
+      color: var(--al-text-dark);
+      font-size: 1rem;
+    }
+    .slide table tr:last-child td { border-bottom: none; }
+
+    /* ===== Images ===== */
+    .slide img {
+      max-height: 220px;
+      width: auto;
+      margin: 10px auto;
+      border-radius: 12px;
+      border: 2px solid var(--al-school-bus-yellow);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      display: block;
+    }
+
+    /* ===== Cards & Boxes ===== */
+    .text-card {
+      background: var(--al-cream);
+      padding: 16px 20px;
+      border-radius: 12px;
+      border-left: 4px solid var(--al-baltic-blue);
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-height: 280px;
+      overflow-y: auto;
+      color: var(--al-text-dark);
+    }
+    .text-card strong { color: var(--al-baltic-blue); }
+
+    .tip-box {
+      background: var(--al-light-grey);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 0.95rem;
+      color: var(--al-text-medium);
+      border-left: 3px solid var(--al-school-bus-yellow);
+    }
+    .tip-box strong { color: var(--al-baltic-blue); }
+
+    .highlight-box {
+      background: #e6f0f5;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--al-baltic-blue);
+      margin: 10px 0;
+    }
+    .highlight-box strong { color: var(--al-baltic-blue); }
+
+    .speaking-box {
+      background: var(--al-light-grey);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .speaking-box strong { color: var(--al-baltic-blue); }
+
+    .teacher-notes {
+      background: var(--al-cream);
+      padding: 20px 24px;
+      border-radius: 16px;
+      border: 2px solid var(--al-school-bus-yellow);
+    }
+    .teacher-notes h3 { border-bottom: 3px solid var(--al-school-bus-yellow); padding-bottom: 6px; }
+    .teacher-notes p, .teacher-notes li { color: var(--al-text-dark); }
+
+    /* ===== Reading Gaps ===== */
+    .gap-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .gap-item select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 2px solid var(--al-warm-grey);
+      font-family: inherit;
+      font-size: 1rem;
+      background: var(--al-white);
+      min-width: 140px;
+    }
+    .gap-item select.correct {
+      border-color: var(--al-baltic-blue);
+      background: #e6f0f5;
+    }
+    .gap-item select.incorrect {
+      border-color: var(--al-pure-red);
+      background: #fdd0d0;
+    }
+    .gap-item span {
+      font-size: 1.05rem;
+    }
+
+    /* ===== Vocabulary Gap-Fill (Dropdown) ===== */
+    .vocab-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .vocab-item select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 2px solid var(--al-warm-grey);
+      font-family: inherit;
+      font-size: 1rem;
+      background: var(--al-white);
+      min-width: 140px;
+    }
+    .vocab-item select.correct {
+      border-color: var(--al-baltic-blue);
+      background: #e6f0f5;
+    }
+    .vocab-item select.incorrect {
+      border-color: var(--al-pure-red);
+      background: #fdd0d0;
+    }
+    .vocab-item span {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .vocab-item .label-text {
+      font-weight: 600;
+      color: var(--al-baltic-blue);
+    }
+
+    /* ===== Vocabulary Adjective Matching (Dropdown) ===== */
+    .adj-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .adj-item select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 2px solid var(--al-warm-grey);
+      font-family: inherit;
+      font-size: 1rem;
+      background: var(--al-white);
+      min-width: 160px;
+    }
+    .adj-item select.correct {
+      border-color: var(--al-baltic-blue);
+      background: #e6f0f5;
+    }
+    .adj-item select.incorrect {
+      border-color: var(--al-pure-red);
+      background: #fdd0d0;
+    }
+    .adj-item span {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .adj-item .label-text {
+      font-weight: 600;
+      color: var(--al-baltic-blue);
+    }
+
+    /* ===== Buttons ===== */
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+    .btn {
+      padding: 10px 28px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-check {
+      background: var(--al-baltic-blue);
+      color: var(--al-white);
+    }
+    .btn-check:hover { background: #044d7a; }
+    .btn-reset {
+      background: var(--al-pure-red);
+      color: var(--al-white);
+    }
+    .btn-reset:hover { background: #cc0000; }
+    .btn-nav {
+      background: var(--al-baltic-blue);
+      color: var(--al-white);
+      border: none;
+      padding: 10px 28px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 0 8px;
+      font-family: inherit;
+      font-weight: 600;
+    }
+    .btn-nav:hover { background: #044d7a; }
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-nav:disabled:hover {
+      background: var(--al-baltic-blue);
+    }
+
+    /* ===== Navigation ===== */
+    .slide-nav {
+      margin-top: 20px;
+      text-align: center;
+      padding-top: 14px;
+      border-top: 2px solid var(--al-warm-grey);
+    }
+
+    /* ===== Feedback ===== */
+    .feedback-text {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: var(--al-text-dark);
+    }
+    .feedback-text .correct { color: var(--al-baltic-blue); font-weight: 600; }
+    .feedback-text .incorrect { color: var(--al-red); }
+
+    /* ===== CC License (inside last slide) ===== */
+    .cc-license {
+      font-size: 0.85rem;
+      color: var(--al-text-medium);
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 2px solid var(--al-warm-grey);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+    .cc-license a {
+      color: var(--al-baltic-blue);
+      text-decoration: none;
+    }
+    .cc-license a:hover { text-decoration: underline; }
+    .cc-license img {
+      max-width: 1.5em;
+      max-height: 1.5em;
+      margin-left: 0.1em;
+      margin-right: 0.1em;
+      border: none;
+      display: inline;
+      vertical-align: middle;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 700px) {
+      .presentation-wrapper { padding: 16px; }
+      .slide { padding: 14px 18px; }
+      .slide h1 { font-size: 2rem; }
+      .slide h2 { font-size: 1.6rem; }
+      .slide p, .slide li, .gap-item span, .vocab-item span, .adj-item span { font-size: 0.95rem; }
+      .slide img { max-height: 150px; }
+      .gap-item { flex-direction: column; align-items: stretch; }
+      .gap-item select { min-width: auto; }
+      .vocab-item { flex-direction: column; align-items: stretch; }
+      .vocab-item select { min-width: auto; }
+      .adj-item { flex-direction: column; align-items: stretch; }
+      .adj-item select { min-width: auto; }
+      .btn-row { flex-direction: column; }
+      .btn { width: 100%; text-align: center; }
+      .cc-license { font-size: 0.7rem; }
+      .cc-license img { max-width: 1.2em; max-height: 1.2em; }
+      .slide-number { font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="presentation-wrapper">
+  <div id="slides">
+
+    <!-- ===== SLIDE 1: TITLE ===== -->
+    <section class="slide active">
+      <div class="slide-number">Slide 1</div>
+      <h1>Lifestyles 3</h1>
+      <h2 style="border-bottom: none; font-size: 1.8rem; color: var(--al-text-medium);">Money and Shopping Habits</h2>
+      <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/Shopping1.webp" alt="Money and shopping concept">
+      <p style="font-size: 1.3rem; color: var(--al-text-medium);">B2 AceLingua</p>
+      <div style="background: var(--al-cream); padding: 16px 20px; border-radius: 12px; margin: 12px 0; border-left: 4px solid var(--al-baltic-blue);">
+        <p style="font-size: 1.1rem;"><strong>Aims:</strong></p>
+        <ul>
+          <li>Discuss money, shopping habits and consumer behaviour</li>
+          <li>Review and practise the present perfect and present perfect continuous</li>
+          <li>Develop speaking skills for FCE (Parts 1-4)</li>
+          <li>Expand vocabulary related to shopping, money and urban life</li>
+        </ul>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev" disabled>Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 2: SPEAKING PART 1 ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 2</div>
+      <h2>Speaking Part 1: Interview</h2>
+      <p style="font-size: 1.1rem; margin-bottom: 12px;">Answer these questions with a partner. Give full answers with reasons and examples.</p>
+      <div style="background: var(--al-cream); padding: 16px 20px; border-radius: 12px; border-left: 4px solid var(--al-school-bus-yellow);">
+        <ol style="font-size: 1.1rem; line-height: 1.8;">
+          <li><strong>What are the good points about living in your area?</strong></li>
+          <li><strong>Is there anything you don't like about it?</strong></li>
+          <li><strong>What changes have there been in your local area in recent years?</strong></li>
+          <li><strong>Do you think you will always live in the same area?</strong></li>
+          <li><strong>If you could choose, where would you most like to live?</strong></li>
+        </ol>
+      </div>
+      <div class="tip-box">
+        <p style="font-size: 1rem;"><strong>Tip:</strong> Use the present perfect for recent changes: <em>"They have built a new shopping centre."</em></p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 3: SPEAKING PART 2 - PHOTO 1 ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 3</div>
+      <h2>Speaking Part 2: Long Turn</h2>
+      <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/ShoppingPrt21.png" alt="People shopping in a supermarket" style="max-height: 240px; width: auto; margin: 10px auto; border-radius: 12px; border: 2px solid var(--al-school-bus-yellow);">
+      <p style="font-weight: 600; color: var(--al-baltic-blue); font-size: 1.1rem; margin-bottom: 4px;">Student A:</p>
+      <p style="font-size: 1.1rem;">Compare the photographs and say why you think the people have decided to go shopping in these different places.</p>
+      <div style="background: var(--al-light-grey); padding: 12px 16px; border-radius: 8px; margin: 10px 0;">
+        <p style="font-size: 1rem; color: var(--al-text-medium);"><strong>Useful language:</strong> <em>"In the first photo..., whereas in the second..."</em> / <em>"They may have chosen to..."</em></p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 4: SPEAKING PART 2 - PHOTO 2 ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 4</div>
+      <h2>Speaking Part 2: Long Turn</h2>
+      <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/ShoppingPrt22.png" alt="People shopping in a local market" style="max-height: 240px; width: auto; margin: 10px auto; border-radius: 12px; border: 2px solid var(--al-school-bus-yellow);">
+      <p style="font-weight: 600; color: var(--al-baltic-blue); font-size: 1.1rem; margin-bottom: 4px;">Student B:</p>
+      <p style="font-size: 1.1rem;">When your partner has finished, say which of these places you would rather shop in.</p>
+      <div style="background: var(--al-light-grey); padding: 12px 16px; border-radius: 8px; margin: 10px 0;">
+        <p style="font-size: 1rem; color: var(--al-text-medium);"><strong>Useful language:</strong> <em>"I would rather shop in... because..."</em> / <em>"Personally, I prefer..."</em></p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 5: READING ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 5</div>
+      <h2>Reading: A Real Bargain!</h2>
+      <div style="background: var(--al-cream); padding: 16px 20px; border-radius: 12px; border-left: 4px solid var(--al-baltic-blue); font-size: 1.05rem; line-height: 1.8; margin-bottom: 10px;">
+        <p style="font-weight: 600; color: var(--al-baltic-blue); font-size: 1rem;">Home Blog Archives</p>
+        <p style="font-size: 1.2rem; font-weight: 600; color: var(--al-text-dark);">A REAL BARGAIN!</p>
+        <p>I tried to get a speaker for my sister's birthday in town, but none of the shops had the <strong>(1) make</strong> that she wanted in <strong>(2) _____</strong>. I hate going to huge shopping <strong>(3) _____</strong>, so I decided to <strong>(4) _____</strong> one direct from a major retailer's website. The <strong>(5) _____</strong> price was reasonable, so I bought another one for myself. And because the total cost was over a certain amount, delivery was free of <strong>(6) _____</strong>, plus I was offered 20% <strong>(7) _____</strong> off my next <strong>(8) _____</strong>. The speakers turned out to be very good <strong>(9) _____</strong> for money – they're great quality and <strong>(10) _____</strong> every penny I spent.</p>
+      </div>
+      <p style="font-weight: 600; color: var(--al-baltic-blue); font-size: 1.05rem; margin-bottom: 4px;">Complete each gap with a word from the box:</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; background: var(--al-light-grey); padding: 10px 14px; border-radius: 8px;">
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">centres</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">charge</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">discount</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">make</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">order</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">price</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">purchase</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">stock</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">value</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">worth</span>
+      </div>
+      <div id="readingGaps"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkReading">Check Answers</button>
+        <button class="btn btn-reset" id="resetReading">Reset</button>
+      </div>
+      <div class="feedback-text" id="readingFeedback"></div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 6: SPEAKING PART 3 ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 6</div>
+      <h2>Speaking Part 3: Discussion</h2>
+      <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/Bookstore.png" alt="People discussing in a bookshop">
+      <div style="background: var(--al-light-grey); padding: 16px 20px; border-radius: 12px; margin: 10px 0;">
+        <p style="font-size: 1.1rem;"><strong>Task:</strong> Work in pairs. Imagine you want to open a new bookshop. Discuss what you would do to attract customers and to make your bookshop better than any others in your area.</p>
+      </div>
+      <div style="background: var(--al-cream); padding: 12px 16px; border-radius: 8px; border-left: 4px solid var(--al-school-bus-yellow);">
+        <p style="font-size: 1.05rem;"><strong>Think about:</strong></p>
+        <ul>
+          <li>Location and atmosphere</li>
+          <li>Range of books and other products</li>
+          <li>Events and special offers</li>
+          <li>Customer service and loyalty schemes</li>
+        </ul>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 7: PRESENT PERFECT + PRACTICE ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 7</div>
+      <h2>Grammar: Present Perfect Simple</h2>
+      <p style="font-size: 1.05rem;">The present perfect is used in five main ways:</p>
+      <div style="background: var(--al-cream); padding: 14px 18px; border-radius: 8px; margin: 8px 0;">
+        <ol style="font-size: 1rem; line-height: 1.7;">
+          <li><strong>Started in the past, continues to present.</strong> <em>People have used 'Black Friday' since the mid-19th century.</em></li>
+          <li><strong>Events at some time between past and present (exact time not important).</strong> <em>Many have criticised the day in the US.</em></li>
+          <li><strong>Occurred in the past but in an unfinished time period.</strong> <em>I've already picked up several bargains this morning.</em></li>
+          <li><strong>Recent past events with relevance to the present.</strong> <em>Black Friday has spread around the world.</em></li>
+          <li><strong>First, second, third time something has occurred.</strong> <em>This is the first time you've heard of Black Friday!</em></li>
+        </ol>
+      </div>
+      <p style="font-weight: 600; color: var(--al-baltic-blue); font-size: 1.05rem; margin-top: 8px;">Match each sentence to one of the five uses (1-5):</p>
+      <div style="background: var(--al-light-grey); padding: 12px 16px; border-radius: 8px; margin: 6px 0; font-size: 1rem; line-height: 1.7;">
+        <p>a. <em>Your parents have just arrived. I can hear their car.</em> _____</p>
+        <p>b. <em>I've known Keith since we started school together.</em> _____</p>
+        <p>c. <em>Sue has worked in a number of different countries.</em> _____</p>
+        <p>d. <em>That must be the tenth time you've told me that joke!</em> _____</p>
+        <p>e. <em>Ben's already sent me fifteen text messages this week.</em> _____</p>
+        <p>f. <em>Mrs Avery has lived in that house for over sixty years.</em> _____</p>
+        <p>g. <em>This film's very familiar – I think I've seen it before.</em> _____</p>
+        <p>h. <em>I've lost my glasses. Can you help me look for them?</em> _____</p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 8: PRESENT PERFECT WRITING ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 8</div>
+      <h2>Present Perfect: Writing and Speaking</h2>
+      <div style="background: var(--al-light-grey); padding: 14px 18px; border-radius: 8px; margin-bottom: 10px;">
+        <p style="font-size: 1.05rem;"><strong>Task 1: Write four true sentences about yourself using the present perfect, and four using the past simple.</strong></p>
+        <p style="font-size: 1rem; color: var(--al-text-medium);">Include a different time expression in each sentence.</p>
+        <div style="background: var(--al-white); padding: 10px 14px; border-radius: 6px; margin: 6px 0; border: 1px solid var(--al-warm-grey);">
+          <p style="font-size: 1rem;"><strong>Examples:</strong></p>
+          <p style="font-size: 1rem;"><em>So far today I've had three cups of coffee.</em> (present perfect)</p>
+          <p style="font-size: 1rem;"><em>I went to the zoo on my 11th birthday.</em> (past simple)</p>
+        </div>
+      </div>
+      <div style="background: var(--al-cream); padding: 14px 18px; border-radius: 8px; border-left: 4px solid var(--al-school-bus-yellow);">
+        <p style="font-size: 1.05rem;"><strong>Task 2: Speak</strong></p>
+        <p style="font-size: 1.05rem;">Work in pairs. Compare your sentences with your partner's. Ask each other questions about what you have written.</p>
+        <p style="font-size: 1rem; color: var(--al-text-medium); margin-top: 4px;"><em>"Have you eaten anything?"</em> / <em>"What memories do you have of your day at the zoo?"</em></p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 9: VOCABULARY TOWNS AND VILLAGES (Gap-Fill) ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 9</div>
+      <h2>Vocabulary: Towns and Villages</h2>
+      <p style="font-size: 1.05rem; margin-bottom: 8px;">Complete each gap with a word from the box to form places you might find in a village, town or city.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; background: var(--al-light-grey); padding: 10px 14px; border-radius: 8px;">
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">building</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">flats</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">housing</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">industrial</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">office</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">pedestrian</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">residential</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">shopping</span>
+      </div>
+      <div id="vocabularyGapFill"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkVocabGap">Check Answers</button>
+        <button class="btn btn-reset" id="resetVocabGap">Reset</button>
+      </div>
+      <div class="feedback-text" id="vocabGapFeedback"></div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 10: VOCABULARY ADJECTIVES (Matching) ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 10</div>
+      <h2>Vocabulary: Describing Places</h2>
+      <p style="font-size: 1.05rem; margin-bottom: 8px;">Match each description with the correct pair of adjectives.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; background: var(--al-light-grey); padding: 10px 14px; border-radius: 8px;">
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">boring/dull</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">green/leafy</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">lively/vibrant</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">neglected/run-down</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">pretty/picturesque</span>
+        <span style="background: var(--al-white); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--al-warm-grey); font-size: 1rem;">prosperous/thriving</span>
+      </div>
+      <div id="vocabularyAdjectives"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkVocabAdj">Check Answers</button>
+        <button class="btn btn-reset" id="resetVocabAdj">Reset</button>
+      </div>
+      <div class="feedback-text" id="vocabAdjFeedback"></div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 11: PRESENT PERFECT CONTINUOUS ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 11</div>
+      <h2>Grammar Focus: Present Perfect Continuous</h2>
+      <p style="font-size: 1.05rem;">The present perfect continuous is used:</p>
+      <div style="background: var(--al-cream); padding: 14px 18px; border-radius: 8px; margin: 8px 0;">
+        <ol style="font-size: 1rem; line-height: 1.8;">
+          <li><strong>Action started in the past and is still happening now.</strong> <em>I have been saving up for a new phone.</em></li>
+          <li><strong>Action that has recently stopped, with a visible result in the present.</strong> <em>I'm exhausted because I've been shopping all morning.</em></li>
+          <li><strong>To emphasise the duration of an action.</strong> <em>We've been waiting for the sale to start for over an hour!</em></li>
+          <li><strong>To express annoyance about a repeated action.</strong> <em>Someone has been using my credit card without my permission.</em></li>
+        </ol>
+      </div>
+      <div style="background: var(--al-light-grey); padding: 14px 18px; border-radius: 8px; margin: 8px 0;">
+        <p style="font-size: 1.05rem;"><strong>Form:</strong> <em>have/has + been + present participle (-ing)</em></p>
+        <p style="font-size: 1rem; color: var(--al-text-medium);"><strong>Example:</strong> <em>I have been looking for a bargain all week.</em></p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 12: COMPARISON ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 12</div>
+      <h2>Present Perfect vs Present Perfect Continuous</h2>
+      <p style="font-size: 1.05rem;">Compare the two tenses:</p>
+      <table style="font-size: 1rem;">
+        <thead>
+          <tr><th style="font-size: 1.05rem;">Present Perfect Simple</th><th style="font-size: 1.05rem;">Present Perfect Continuous</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Focuses on the <strong>result</strong> or <strong>completion</strong>.</td><td>Focuses on the <strong>process</strong> or <strong>duration</strong>.</td></tr>
+          <tr><td><em>I've saved £100 this month.</em> (result: I have the money)</td><td><em>I've been saving for a new phone.</em> (process: ongoing action)</td></tr>
+          <tr><td>Used with <strong>how many</strong> or <strong>how many times</strong>.</td><td>Used with <strong>how long</strong>.</td></tr>
+          <tr><td><em>I've bought three things today.</em></td><td><em>I've been shopping for three hours.</em></td></tr>
+        </tbody>
+      </table>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 13: SPEAKING PART 4 ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 13</div>
+      <h2>Speaking Part 4: Discussion</h2>
+      <div style="background: var(--al-light-grey); padding: 16px 20px; border-radius: 12px; margin-bottom: 12px;">
+        <p style="font-size: 1.05rem;"><strong>Work in pairs. Discuss these questions:</strong></p>
+        <ol style="font-size: 1.05rem; line-height: 1.8;">
+          <li>What do you think are the advantages and disadvantages of online shopping?</li>
+          <li>How have people's shopping habits changed in recent years?</li>
+          <li>Do you think people are more or less materialistic than in the past?</li>
+          <li>What makes a good shopping experience?</li>
+          <li>How important is it to support local shops and businesses?</li>
+        </ol>
+      </div>
+      <div class="tip-box">
+        <p style="font-size: 1rem;"><strong>Useful language:</strong> <em>"On the one hand..., on the other hand..."</em> / <em>"What I find interesting is..."</em></p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 14: TEACHER NOTES ===== -->
+    <section class="slide teacher-notes">
+      <div class="slide-number">Slide 14</div>
+      <h3>Lifestyles 3 - Teacher Notes</h3>
+      <h4>Aims</h4>
+      <ul>
+        <li>Discuss money, shopping habits and consumer behaviour</li>
+        <li>Review and practise the present perfect and present perfect continuous</li>
+        <li>Develop speaking skills for FCE (Parts 1-4)</li>
+        <li>Expand vocabulary related to shopping, money and urban life</li>
+      </ul>
+      <h4>Timing</h4>
+      <p>90 minutes</p>
+      <h4>Procedure</h4>
+      <ol>
+        <li><strong>Introduction and Speaking Part 1 (10 min):</strong> Students answer the interview questions in pairs. Elicit full answers.</li>
+        <li><strong>Speaking Part 2 (8 min):</strong> Students compare the photos. Monitor and provide useful language.</li>
+        <li><strong>Reading (10 min):</strong> Students complete the gap-fill individually. Check answers in pairs.</li>
+        <li><strong>Speaking Part 3 (8 min):</strong> Students discuss the bookshop task. Elicit ideas from the class.</li>
+        <li><strong>Present Perfect (15 min):</strong> Introduce the five uses. Students match sentences to uses. Check answers.</li>
+        <li><strong>Present Perfect Writing and Speaking (10 min):</strong> Students write sentences, then share with a partner.</li>
+        <li><strong>Vocabulary Gap-Fill (5 min):</strong> Complete the town and village vocabulary gap-fill.</li>
+        <li><strong>Vocabulary Adjectives (5 min):</strong> Match the adjectives to the descriptions.</li>
+        <li><strong>Present Perfect Continuous (10 min):</strong> Introduce the tense. Compare with present perfect simple.</li>
+        <li><strong>Speaking Part 4 (10 min):</strong> Students discuss the questions. Elicit opinions from the class.</li>
+      </ol>
+      <h4>Answers</h4>
+      <p><strong>Reading (Slide 5):</strong> 1-make, 2-stock, 3-centres, 4-order, 5-price, 6-charge, 7-discount, 8-purchase, 9-value, 10-worth</p>
+      <p><strong>Present Perfect Matching (Slide 7):</strong> a-4, b-1, c-2, d-5, e-3, f-1, g-2, h-4</p>
+      <p><strong>Vocabulary Gap-Fill (Slide 9):</strong> 1-residential, 2-pedestrian, 3-flats, 4-shopping, 5-office, 6-building, 7-industrial, 8-housing</p>
+      <p><strong>Vocabulary Adjectives (Slide 10):</strong> 1-pretty/picturesque, 2-lively/vibrant, 3-boring/dull, 4-neglected/run-down, 5-prosperous/thriving, 6-green/leafy</p>
+      <h4>Checking Questions</h4>
+      <ul>
+        <li>When do we use the present perfect simple?</li>
+        <li>When do we use the present perfect continuous?</li>
+        <li>What is the difference in meaning between these two tenses?</li>
+      </ul>
+      <h4>Likely Errors</h4>
+      <ul>
+        <li>Confusing present perfect and past simple</li>
+        <li>Using present perfect continuous with state verbs (<em>I have been knowing</em> → <em>I have known</em>)</li>
+        <li>Forgetting the auxiliary verb (<em>has/have</em>)</li>
+      </ul>
+      <h4>Extension Ideas</h4>
+      <ul>
+        <li>Students write a blog post about their own best bargain</li>
+        <li>Research and present on consumer habits in different countries</li>
+        <li>Debate: Is online shopping better than shopping in person?</li>
+      </ul>
+
+      <!-- ===== CC LICENSE (inside last slide only) ===== -->
+      <div class="cc-license">
+        <a href="https://example.com">ESL Classroom resources</a> © 1999 by <a href="https://example.com">InglesLibrePe@gmail.com</a> is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International</a>
+        <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="Creative Commons">
+        <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="Attribution">
+        <img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="ShareAlike">
+      </div>
+
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next" disabled>Next</button>
+      </div>
+    </section>
+
+  </div><!-- end #slides -->
+</div><!-- end .presentation-wrapper -->
+
+<script>
+  (function() {
+    // ===== SLIDE NAVIGATION =====
+    function initNavigation() {
+      var slides = document.querySelectorAll('.slide');
+      var total = slides.length;
+      var current = 0;
+      slides.forEach(function(s, i) { if (s.classList.contains('active')) current = i; });
+
+      function goTo(index) {
+        if (index < 0 || index >= total) return;
+        slides.forEach(function(s) { s.classList.remove('active'); });
+        slides[index].classList.add('active');
+        current = index;
+
+        var prevBtns = document.querySelectorAll('.slide-prev');
+        var nextBtns = document.querySelectorAll('.slide-next');
+        prevBtns.forEach(function(b) { b.disabled = (current === 0); });
+        nextBtns.forEach(function(b) { b.disabled = (current === total - 1); });
+      }
+
+      document.querySelectorAll('.slide-prev').forEach(function(b) {
+        b.addEventListener('click', function(e) {
+          e.stopPropagation();
+          if (current > 0) goTo(current - 1);
+        });
+      });
+
+      document.querySelectorAll('.slide-next').forEach(function(b) {
+        b.addEventListener('click', function(e) {
+          e.stopPropagation();
+          if (current < total - 1) goTo(current + 1);
+        });
+      });
+
+      var prevBtns = document.querySelectorAll('.slide-prev');
+      var nextBtns = document.querySelectorAll('.slide-next');
+      prevBtns.forEach(function(b) { b.disabled = (current === 0); });
+      nextBtns.forEach(function(b) { b.disabled = (current === total - 1); });
+    }
+
+    // ===== READING GAP-FILL =====
+    function initReading() {
+      var container = document.getElementById('readingGaps');
+      var words = ['stock', 'centres', 'order', 'price', 'charge', 'discount', 'purchase', 'value', 'worth'];
+      var correctAnswers = ['stock', 'centres', 'order', 'price', 'charge', 'discount', 'purchase', 'value', 'worth'];
+      var selects = [];
+
+      container.innerHTML = '';
+
+      for (var i = 0; i < 9; i++) {
+        var wrapper = document.createElement('div');
+        wrapper.className = 'gap-item';
+
+        var label = document.createElement('span');
+        label.textContent = (i + 2) + '. ';
+        label.style.fontWeight = '600';
+        label.style.color = 'var(--al-baltic-blue)';
+
+        var select = document.createElement('select');
+        select.id = 'readingGap' + (i + 2);
+
+        var option = document.createElement('option');
+        option.value = '';
+        option.textContent = 'Select...';
+        select.appendChild(option);
+
+        var shuffled = words.slice();
+        for (var j = shuffled.length - 1; j > 0; j--) {
+          var k = Math.floor(Math.random() * (j + 1));
+          var temp = shuffled[j];
+          shuffled[j] = shuffled[k];
+          shuffled[k] = temp;
+        }
+
+        shuffled.forEach(function(word) {
+          var opt = document.createElement('option');
+          opt.value = word;
+          opt.textContent = word;
+          select.appendChild(opt);
+        });
+
+        selects.push(select);
+        wrapper.appendChild(label);
+        wrapper.appendChild(select);
+        container.appendChild(wrapper);
+      }
+
+      var checkBtn = document.getElementById('checkReading');
+      var resetBtn = document.getElementById('resetReading');
+      var feedback = document.getElementById('readingFeedback');
+
+      checkBtn.addEventListener('click', function() {
+        var correct = 0;
+        selects.forEach(function(sel, idx) {
+          if (sel.value === correctAnswers[idx]) {
+            correct++;
+            sel.className = 'correct';
+          } else {
+            sel.className = 'incorrect';
+          }
+        });
+        feedback.innerHTML = '<p>You got <strong>' + correct + '</strong> out of 9 correct.</p>';
+        feedback.style.display = 'block';
+        if (correct === 9) {
+          feedback.innerHTML += '<p style="color:#065e93;font-weight:600;">Perfect!</p>';
+        }
+      });
+
+      resetBtn.addEventListener('click', function() {
+        selects.forEach(function(sel) {
+          sel.value = '';
+          sel.className = '';
+        });
+        feedback.innerHTML = '';
+        feedback.style.display = 'none';
+      });
+    }
+
+    // ===== VOCABULARY GAP-FILL =====
+    function initVocabGap() {
+      var container = document.getElementById('vocabularyGapFill');
+      var correctAnswers = ['residential', 'pedestrian', 'flats', 'shopping', 'office', 'building', 'industrial', 'housing'];
+      var selects = [];
+      var sentences = [
+        'This charming three-bedroomed villa is located in a quiet <span class="label-text">_____</span> area.',
+        'You can\'t drive down Bromley Way anymore – it\'s a <span class="label-text">_____</span> street now.',
+        'My uncle lives on the fifteenth floor of a huge block of <span class="label-text">_____</span>.',
+        'I usually buy my clothes at the indoor <span class="label-text">_____</span> centre on the edge of town.',
+        'Most of the <span class="label-text">_____</span> blocks here are occupied by insurance companies and law firms.',
+        'Property prices fell and all construction stopped, leaving a number of abandoned <span class="label-text">_____</span> sites around the town.',
+        'They knocked down all the houses and built an <span class="label-text">_____</span> estate for small manufacturing businesses.',
+        'It\'s easy to get lost on the <span class="label-text">_____</span> estate where I live: all the properties look exactly the same.'
+      ];
+      var options = ['building', 'flats', 'housing', 'industrial', 'office', 'pedestrian', 'residential', 'shopping'];
+
+      container.innerHTML = '';
+
+      sentences.forEach(function(sentence, index) {
+        var wrapper = document.createElement('div');
+        wrapper.className = 'vocab-item';
+
+        // Create HTML with dropdown in place of _____
+        var parts = sentence.split('<span class="label-text">_____</span>');
+        var span1 = document.createElement('span');
+        span1.innerHTML = parts[0];
+        wrapper.appendChild(span1);
+
+        var select = document.createElement('select');
+        select.id = 'vocabGap' + index;
+
+        var option = document.createElement('option');
+        option.value = '';
+        option.textContent = 'Select...';
+        select.appendChild(option);
+
+        var shuffled = options.slice();
+        for (var j = shuffled.length - 1; j > 0; j--) {
+          var k = Math.floor(Math.random() * (j + 1));
+          var temp = shuffled[j];
+          shuffled[j] = shuffled[k];
+          shuffled[k] = temp;
+        }
+
+        shuffled.forEach(function(word) {
+          var opt = document.createElement('option');
+          opt.value = word;
+          opt.textContent = word;
+          select.appendChild(opt);
+        });
+
+        selects.push(select);
+        wrapper.appendChild(select);
+
+        var span2 = document.createElement('span');
+        span2.innerHTML = parts[1] || '';
+        wrapper.appendChild(span2);
+
+        container.appendChild(wrapper);
+      });
+
+      var checkBtn = document.getElementById('checkVocabGap');
+      var resetBtn = document.getElementById('resetVocabGap');
+      var feedback = document.getElementById('vocabGapFeedback');
+
+      checkBtn.addEventListener('click', function() {
+        var correct = 0;
+        selects.forEach(function(sel, idx) {
+          if (sel.value === correctAnswers[idx]) {
+            correct++;
+            sel.className = 'correct';
+          } else {
+            sel.className = 'incorrect';
+          }
+        });
+        feedback.innerHTML = '<p>You got <strong>' + correct + '</strong> out of 8 correct.</p>';
+        feedback.style.display = 'block';
+        if (correct === 8) {
+          feedback.innerHTML += '<p style="color:#065e93;font-weight:600;">Perfect!</p>';
+        }
+      });
+
+      resetBtn.addEventListener('click', function() {
+        selects.forEach(function(sel) {
+          sel.value = '';
+          sel.className = '';
+        });
+        feedback.innerHTML = '';
+        feedback.style.display = 'none';
+      });
+    }
+
+    // ===== VOCABULARY ADJECTIVES =====
+    function initVocabAdj() {
+      var container = document.getElementById('vocabularyAdjectives');
+      var correctAnswers = ['pretty/picturesque', 'lively/vibrant', 'boring/dull', 'neglected/run-down', 'prosperous/thriving', 'green/leafy'];
+      var selects = [];
+      var descriptions = [
+        'Village with narrow streets and attractive 17th-century cottages.',
+        'City with an exciting atmosphere and plenty going on all the time.',
+        'Place where there\'s very little to do and nothing ever happens.',
+        'Urban area in bad condition that has had no money spent on it.',
+        'Town with successful businesses and a high standard of living.',
+        'Suburb with quiet, tree-lined streets and gardens full of plants.'
+      ];
+      var options = ['boring/dull', 'green/leafy', 'lively/vibrant', 'neglected/run-down', 'pretty/picturesque', 'prosperous/thriving'];
+
+      container.innerHTML = '';
+
+      descriptions.forEach(function(desc, index) {
+        var wrapper = document.createElement('div');
+        wrapper.className = 'adj-item';
+
+        var number = document.createElement('span');
+        number.textContent = (index + 1) + '. ';
+        number.style.fontWeight = '600';
+        number.style.color = 'var(--al-baltic-blue)';
+        wrapper.appendChild(number);
+
+        var text = document.createElement('span');
+        text.textContent = desc;
+        wrapper.appendChild(text);
+
+        var select = document.createElement('select');
+        select.id = 'vocabAdj' + index;
+
+        var option = document.createElement('option');
+        option.value = '';
+        option.textContent = 'Select...';
+        select.appendChild(option);
+
+        var shuffled = options.slice();
+        for (var j = shuffled.length - 1; j > 0; j--) {
+          var k = Math.floor(Math.random() * (j + 1));
+          var temp = shuffled[j];
+          shuffled[j] = shuffled[k];
+          shuffled[k] = temp;
+        }
+
+        shuffled.forEach(function(word) {
+          var opt = document.createElement('option');
+          opt.value = word;
+          opt.textContent = word;
+          select.appendChild(opt);
+        });
+
+        selects.push(select);
+        wrapper.appendChild(select);
+        container.appendChild(wrapper);
+      });
+
+      var checkBtn = document.getElementById('checkVocabAdj');
+      var resetBtn = document.getElementById('resetVocabAdj');
+      var feedback = document.getElementById('vocabAdjFeedback');
+
+      checkBtn.addEventListener('click', function() {
+        var correct = 0;
+        selects.forEach(function(sel, idx) {
+          if (sel.value === correctAnswers[idx]) {
+            correct++;
+            sel.className = 'correct';
+          } else {
+            sel.className = 'incorrect';
+          }
+        });
+        feedback.innerHTML = '<p>You got <strong>' + correct + '</strong> out of 6 correct.</p>';
+        feedback.style.display = 'block';
+        if (correct === 6) {
+          feedback.innerHTML += '<p style="color:#065e93;font-weight:600;">Perfect!</p>';
+        }
+      });
+
+      resetBtn.addEventListener('click', function() {
+        selects.forEach(function(sel) {
+          sel.value = '';
+          sel.className = '';
+        });
+        feedback.innerHTML = '';
+        feedback.style.display = 'none';
+      });
+    }
+
+    // ===== INIT =====
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function() {
+        initNavigation();
+        initReading();
+        initVocabGap();
+        initVocabAdj();
+      });
+    } else {
+      initNavigation();
+      initReading();
+      initVocabGap();
+      initVocabAdj();
+    }
+  })();
+</script>
+</body>
+</html>
